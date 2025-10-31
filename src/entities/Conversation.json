@@ -1,0 +1,44 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "domain": {
+      "type": "string",
+      "enum": ["banking", "ecommerce", "technical_support", "general"],
+      "description": "The domain/category of the conversation"
+    },
+    "messages": {
+      "type": "array",
+      "description": "Array of messages in the conversation",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": ["user", "assistant"]
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "resolved", "archived"],
+      "default": "active"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Name of the user in the conversation"
+    },
+    "satisfaction_rating": {
+      "type": "number",
+      "description": "User satisfaction rating (1-5)"
+    }
+  },
+  "required": ["domain", "messages"]
+}
